@@ -268,6 +268,9 @@ export default function Home() {
   }
 
   async function regenerate() {
+    const hasProgress = state.turn > 0 || state.elapsedMinutes > 0
+      || Object.values(state.rooms).some((room) => room.entered);
+    if (hasProgress && !window.confirm("Start a new night? Any unsaved progress in this night will be lost.")) return;
     const values = new Uint32Array(1);
     crypto.getRandomValues(values);
     const nextSeed = values[0] || ((seed * 1664525 + 1013904223) >>> 0);
@@ -486,7 +489,17 @@ function RoomRail(props: {
   return <aside className="room-rail warm-frame" aria-label="Concurrent rooms">
     <div className="rail-heading"><div><button type="button" onClick={props.onHouse} aria-current={!props.activeId && !props.relationsOpen ? "page" : undefined}>MAP</button></div><span>{completedRoomCount(props.state)}/6 CLOSED</span></div>
     <div className="room-tabs" aria-label="Room selector">{props.pack.scenarios.map((scenario, index) => { const room = props.state.rooms[scenario.id]; const due = !room.completed && isSceneDue(props.pack, props.state, scenario.id); return <button key={scenario.id} type="button" aria-current={!props.relationsOpen && props.activeId === scenario.id ? "page" : undefined} onClick={() => props.onSelect(scenario.id)}><span>{String(index + 1).padStart(2, "0")}</span><strong>{scenario.title.split(" · ").at(-1)}</strong><small>{room.completed ? "AFTERIMAGE" : room.entered ? (due ? "WAITING ON YOU" : "HOUSE MOVING") : "ENTER ANY TIME"}</small><i>{roomSignal(index)}</i></button>; })}</div>
-    <div className="rail-actions">{isNightComplete(props.state) && <button type="button" onClick={props.onDebrief}>Whole-night receipt ↘</button>}{nextOpening !== undefined && <button type="button" onClick={props.onAdvance}>Advance +{nextOpening - props.state.elapsedMinutes}m</button>}<button type="button" onClick={props.onRegenerate}>{props.state.turn ? "Close and regenerate" : "Regenerate night"} ↻</button></div>
+    <div className="rail-actions">
+      {/* Reserve the clock slot so a repeat tap can never land on Regenerate. */}
+      {isNightComplete(props.state) ? (
+        <button type="button" onClick={props.onDebrief}>Whole-night receipt ↘</button>
+      ) : (
+        <button type="button" onClick={props.onAdvance} disabled={nextOpening === undefined}>
+          {nextOpening === undefined ? "Advance" : `Advance +${nextOpening - props.state.elapsedMinutes}m`}
+        </button>
+      )}
+      <button type="button" onClick={props.onRegenerate}>{props.state.turn ? "Close and regenerate" : "Regenerate night"} ↻</button>
+    </div>
   </aside>;
 }
 
