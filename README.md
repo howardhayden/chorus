@@ -87,7 +87,7 @@ after the build. In another terminal run the optional browser tests.
 ```sh
 npm install --prefix build/checks --no-save --ignore-scripts playwright@1.66.0
 node build/checks/node_modules/playwright/cli.js install chromium webkit
-node --test web/browser.test.mjs
+node --test web/browser.test.mjs web/reset.test.mjs
 ```
 
 To run the web checks without the additional parity suite, use the following command.

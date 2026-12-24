@@ -1,9 +1,9 @@
 {
   "format": "CHORUS_UPDATED_WORKING_TREE_STATUS",
   "schema_version": 1,
-  "captured_at": "2026-12-24T02:25:15Z",
+  "captured_at": "2026-12-24T08:07:16Z",
   "base_repository": "howardhayden/chorus",
-  "base_commit": "87f9957dd2692db7c4e8de9ed0723d67042b9b87",
+  "base_commit": "a2f7d7aee5c4f2d46263885da1b2552c61825b6e",
   "application_version": "1.0.0-rc.1",
   "generator_version": 15,
   "portable_save_schema": 2,
@@ -11,7 +11,7 @@
   "state_label": "Automated web checks passed. Release promotion remains on hold",
   "implementation_binding": {
     "algorithm": "sha256-path-length-content",
-    "digest": "d700a21d0696c73ad0f97a58f8a3df53967aeb7bc97114f541333b4aa3f6c8b3",
+    "digest": "97a1d6c370131fa6aa9e1e8ed587a12f794bb2763f667a8240d15b3b126c177f",
     "file_count": 24,
     "files": [
       {
@@ -26,8 +26,8 @@
       },
       {
         "path": "app/globals.css",
-        "bytes": 101708,
-        "sha256": "9d12c92c5c2b29a21d4105b090ab10846d66a899467a0e4f092880aca22ff5bd"
+        "bytes": 101840,
+        "sha256": "06551cc17597576343e750caeaf343017e67d1400f5e3680c5ef73a5111ebc1a"
       },
       {
         "path": "app/layout.tsx",
@@ -41,8 +41,8 @@
       },
       {
         "path": "app/page.tsx",
-        "bytes": 74160,
-        "sha256": "bd2d2b30f1acb90b97667febd36e2297e13b10f6f3cd3ff8c6ee41d99393ee7e"
+        "bytes": 74623,
+        "sha256": "2aff49174e73d8c0d57ea34082113d68cf5e6a90ebe240f917b78e9ba783236c"
       },
       {
         "path": "app/privacy-panel.tsx",
@@ -137,7 +137,7 @@
     ]
   },
   "included_update": [
-    "The web demo runs the simulation locally in WebAssembly. Its HTML response now restricts scripts and asks intermediaries to preserve the page.",
+    "Advance keeps its position when no later arrivals remain. Regenerating a night with progress requires confirmation.",
     "The original generator and portable replay schema remain at versions 15 and 2.",
     "The working-tree check builds the browser application. Deployment additionally verifies WebAssembly parity."
   ],

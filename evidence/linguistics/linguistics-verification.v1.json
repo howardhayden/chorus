@@ -11,7 +11,7 @@
   },
   "sourceBinding": {
     "algorithm": "sha256-path-length-content",
-    "implementationDigest": "d700a21d0696c73ad0f97a58f8a3df53967aeb7bc97114f541333b4aa3f6c8b3",
+    "implementationDigest": "97a1d6c370131fa6aa9e1e8ed587a12f794bb2763f667a8240d15b3b126c177f",
     "selectedFiles": [
       {
         "path": "app/assets.d.ts",
@@ -25,8 +25,8 @@
       },
       {
         "path": "app/globals.css",
-        "bytes": 101708,
-        "sha256": "9d12c92c5c2b29a21d4105b090ab10846d66a899467a0e4f092880aca22ff5bd"
+        "bytes": 101840,
+        "sha256": "06551cc17597576343e750caeaf343017e67d1400f5e3680c5ef73a5111ebc1a"
       },
       {
         "path": "app/layout.tsx",
@@ -40,8 +40,8 @@
       },
       {
         "path": "app/page.tsx",
-        "bytes": 74160,
-        "sha256": "bd2d2b30f1acb90b97667febd36e2297e13b10f6f3cd3ff8c6ee41d99393ee7e"
+        "bytes": 74623,
+        "sha256": "2aff49174e73d8c0d57ea34082113d68cf5e6a90ebe240f917b78e9ba783236c"
       },
       {
         "path": "app/privacy-panel.tsx",
@@ -135,7 +135,7 @@
       }
     ],
     "statusRecord": "evidence/runs/updated-working-tree-status.v1.json",
-    "statusBinding": "d700a21d0696c73ad0f97a58f8a3df53967aeb7bc97114f541333b4aa3f6c8b3"
+    "statusBinding": "97a1d6c370131fa6aa9e1e8ed587a12f794bb2763f667a8240d15b3b126c177f"
   },
   "runs": [
     {
