@@ -11,7 +11,7 @@
     "baselineCommit": "4fffddf11a03a2fc84798a3c5343db00fc3135da"
   },
   "sourceBinding": {
-    "implementationDigest": "e057b32b6c608b883547df37eb9abcd13f475185833575d76576088c2734289c",
+    "implementationDigest": "d700a21d0696c73ad0f97a58f8a3df53967aeb7bc97114f541333b4aa3f6c8b3",
     "verificationPath": "evidence/linguistics/linguistics-verification.v1.json",
     "preRecord": {
       "path": "evidence/linguistics/linguistics-red-team.pre.v1.json",

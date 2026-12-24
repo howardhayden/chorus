@@ -1,9 +1,9 @@
 {
   "format": "CHORUS_UPDATED_WORKING_TREE_STATUS",
   "schema_version": 1,
-  "captured_at": "2026-12-24T02:13:59Z",
+  "captured_at": "2026-12-24T02:25:15Z",
   "base_repository": "howardhayden/chorus",
-  "base_commit": "84b9d5cd1a03916ba8bfe5e40522c5d0f7befe40",
+  "base_commit": "87f9957dd2692db7c4e8de9ed0723d67042b9b87",
   "application_version": "1.0.0-rc.1",
   "generator_version": 15,
   "portable_save_schema": 2,
@@ -11,7 +11,7 @@
   "state_label": "Automated web checks passed. Release promotion remains on hold",
   "implementation_binding": {
     "algorithm": "sha256-path-length-content",
-    "digest": "e057b32b6c608b883547df37eb9abcd13f475185833575d76576088c2734289c",
+    "digest": "d700a21d0696c73ad0f97a58f8a3df53967aeb7bc97114f541333b4aa3f6c8b3",
     "file_count": 24,
     "files": [
       {
@@ -106,8 +106,8 @@
       },
       {
         "path": "tests/rendered-html.test.mjs",
-        "bytes": 1454,
-        "sha256": "9c3d2da7f547cf532dc0ce7a398b30f964cf5497fcbd582329781db2f9ae317e"
+        "bytes": 1733,
+        "sha256": "dbd0b9b1304e7221424d930f52ee22942a8cb18f0f366c4a162114662945e984"
       },
       {
         "path": "tests/save-model.test.mjs",
@@ -131,13 +131,13 @@
       },
       {
         "path": "worker/index.ts",
-        "bytes": 1756,
-        "sha256": "c70393de3e7d55739c1379b1351163966f81aee4d96c8de847096b9f3bd83aa4"
+        "bytes": 2273,
+        "sha256": "ef3a454fe34aee67ee4095d82c6326c1343fd5af331481af84f7e4efd3db9c8a"
       }
     ]
   },
   "included_update": [
-    "The web demo now runs the simulation in the browser through Rust and WebAssembly.",
+    "The web demo runs the simulation locally in WebAssembly. Its HTML response now restricts scripts and asks intermediaries to preserve the page.",
     "The original generator and portable replay schema remain at versions 15 and 2.",
     "The working-tree check builds the browser application. Deployment additionally verifies WebAssembly parity."
   ],

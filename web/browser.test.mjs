@@ -23,11 +23,15 @@ for (const [engine, width, height, turns] of [
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("request", (r) => {
       const allowed = new URL(url).origin + "/";
+      if (!["GET", "HEAD"].includes(r.method())) errors.push(r.method() + " " + r.url());
       if (!r.url().startsWith(allowed) && !r.url().startsWith("data:")) errors.push(r.url());
     });
     const press = (selector) => page.locator(selector).first().click();
     const moduleResponse = page.waitForResponse((res) => res.url().endsWith(".wasm"));
-    await page.goto(url);
+    const response = await page.goto(url);
+    assert.equal(response.status(), 200);
+    assert.match(response.headers()["cache-control"] ?? "", /\bno-transform\b/);
+    assert.doesNotMatch(await response.text(), /static\.cloudflareinsights\.com\/beacon\.min\.js/);
     const wasm = await moduleResponse;
     assert.equal(wasm.status(), 200);
     assert.match(wasm.headers()["content-type"], /^application\/wasm/);

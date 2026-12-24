@@ -1,0 +1,16 @@
+# Preserve the static research pages as published.
+/notebooks/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'
+
+/evidence/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'
+
+/documentation/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'
+
+# Keep vinext's default caching for content-hashed assets.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

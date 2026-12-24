@@ -11,7 +11,7 @@
   },
   "sourceBinding": {
     "algorithm": "sha256-path-length-content",
-    "implementationDigest": "e057b32b6c608b883547df37eb9abcd13f475185833575d76576088c2734289c",
+    "implementationDigest": "d700a21d0696c73ad0f97a58f8a3df53967aeb7bc97114f541333b4aa3f6c8b3",
     "selectedFiles": [
       {
         "path": "app/assets.d.ts",
@@ -105,8 +105,8 @@
       },
       {
         "path": "tests/rendered-html.test.mjs",
-        "bytes": 1454,
-        "sha256": "9c3d2da7f547cf532dc0ce7a398b30f964cf5497fcbd582329781db2f9ae317e"
+        "bytes": 1733,
+        "sha256": "dbd0b9b1304e7221424d930f52ee22942a8cb18f0f366c4a162114662945e984"
       },
       {
         "path": "tests/save-model.test.mjs",
@@ -130,12 +130,12 @@
       },
       {
         "path": "worker/index.ts",
-        "bytes": 1756,
-        "sha256": "c70393de3e7d55739c1379b1351163966f81aee4d96c8de847096b9f3bd83aa4"
+        "bytes": 2273,
+        "sha256": "ef3a454fe34aee67ee4095d82c6326c1343fd5af331481af84f7e4efd3db9c8a"
       }
     ],
     "statusRecord": "evidence/runs/updated-working-tree-status.v1.json",
-    "statusBinding": "e057b32b6c608b883547df37eb9abcd13f475185833575d76576088c2734289c"
+    "statusBinding": "d700a21d0696c73ad0f97a58f8a3df53967aeb7bc97114f541333b4aa3f6c8b3"
   },
   "runs": [
     {

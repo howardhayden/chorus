@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: production
+    outputs:
+      wasm_path: ${{ steps.module.outputs.path }}
+      wasm_sha256: ${{ steps.module.outputs.sha256 }}
 
     steps:
       - name: Check out the release source
@@ -42,13 +45,15 @@ jobs:
         run: npm run verify:deploy
 
       - name: Check the bundled WebAssembly module
+        id: module
         shell: bash
         run: |
           set -euo pipefail
           modules=(dist/client/_next/static/media/chorus_wasm_bg.*.wasm)
           test "${#modules[@]}" -eq 1
           cmp build/bindings/chorus_wasm_bg.wasm "${modules[0]}"
-          echo "WASM_PATH=${modules[0]#dist/client}" >> "$GITHUB_ENV"
+          echo "path=${modules[0]#dist/client}" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "${modules[0]}" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Deploy the verified build
         uses: cloudflare/wrangler-action@v4
@@ -58,30 +63,35 @@ jobs:
           wranglerVersion: 4.124.0
           command: deploy --config dist/server/wrangler.json
 
-      - name: Verify the canonical public routes
+  # An independent public check can be retried without redeploying the Worker.
+  verify-public:
+    name: Verify the public CHORUS demo
+    needs: verify-and-deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check the canonical routes and deployed WebAssembly
         shell: bash
+        env:
+          WASM_PATH: ${{ needs.verify-and-deploy.outputs.wasm_path }}
+          WASM_SHA256: ${{ needs.verify-and-deploy.outputs.wasm_sha256 }}
         run: |
           set -euo pipefail
-          for url in \
-            https://chorus.observer/ \
-            https://chorus.observer/wasm-notices.txt \
-            https://chorus.observer/notebooks/index.html \
-            https://chorus.observer/evidence/index.html
-          do
-            curl \
-              --fail \
-              --silent \
-              --show-error \
-              --location \
-              --retry 12 \
-              --retry-all-errors \
-              --retry-delay 10 \
-              --max-time 30 \
-              --output /dev/null \
-              "$url"
+          options=(--fail --silent --show-error --location --max-time 30
+                   --retry 4 --retry-all-errors --retry-delay 8
+                   --user-agent 'CHORUS-Deployment/1.0 (+https://github.com/howardhayden/chorus)')
+          for page in / /wasm-notices.txt /notebooks/index.html /evidence/index.html; do
+            echo "Checking https://chorus.observer$page"
+            curl "${options[@]}" --output "$RUNNER_TEMP/chorus-page" \
+              --write-out '%{http_code} %{url_effective}\n' "https://chorus.observer$page"
+            if grep -Fq 'static.cloudflareinsights.com/beacon.min.js' "$RUNNER_TEMP/chorus-page"; then
+              echo "::error::Unexpected analytics script on $page"
+              exit 1
+            fi
           done
-          mime=$(curl --fail --silent --show-error --retry 12 --retry-all-errors \
-            --retry-delay 10 --max-time 30 --output "$RUNNER_TEMP/chorus.wasm" \
+          test -n "$WASM_PATH"
+          echo "Checking https://chorus.observer$WASM_PATH"
+          mime=$(curl "${options[@]}" --output "$RUNNER_TEMP/chorus.wasm" \
             --write-out '%{content_type}' "https://chorus.observer$WASM_PATH")
           [[ "$mime" == application/wasm* ]]
-          cmp build/bindings/chorus_wasm_bg.wasm "$RUNNER_TEMP/chorus.wasm"
+          echo "$WASM_SHA256  $RUNNER_TEMP/chorus.wasm" | sha256sum -c -

@@ -43,7 +43,15 @@ const worker = {
       }, allowedWidths);
     }
 
-    return handler.fetch(request, env, ctx);
+    const response = await handler.fetch(request, env, ctx);
+    if (!response.headers.get("Content-Type")?.startsWith("text/html")) return response;
+
+    // Keep the edge from modifying the HTML or adding a performance beacon.
+    // Preserve the framework's cache directives and streaming response body.
+    const html = new Response(response.body, response);
+    html.headers.append("Cache-Control", "no-transform");
+    html.headers.set("Content-Security-Policy", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self'");
+    return html;
   },
 };
 

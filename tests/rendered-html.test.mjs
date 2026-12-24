@@ -30,6 +30,10 @@ test("renders only product-facing document metadata", async () => {
     response.headers.get("content-type") ?? "",
     /^text\/html\b/i,
   );
+  assert.match(response.headers.get("cache-control") ?? "", /\bno-transform\b/);
+  const policy = response.headers.get("content-security-policy") ?? "";
+  assert.match(policy, /script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'/);
+  assert.match(policy, /connect-src 'self'/);
   const html = await response.text();
   assert.match(html, productTitle);
   assert.match(html, productDescription);
