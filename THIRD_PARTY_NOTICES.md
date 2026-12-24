@@ -1,10 +1,16 @@
 # Third-party notices
 
 Third-party packages and tools retain their own copyright and license terms.
-The exact direct and transitive dependency graph, registry integrity values, and
-package-reported license metadata are recorded in `package-lock.json`; the
-source-bound dependency inventory and audit evidence are retained under
-`evidence/releases/` and `evidence/runs/`.
+`package-lock.json` records the JavaScript dependency graph, registry
+integrity values and package-reported license metadata. Historical dependency
+inventories and audit records are retained under `evidence/releases/` and
+`evidence/runs/`.
+
+The browser simulation uses Serde, serde_json and wasm-bindgen. `Cargo.lock`
+pins the Rust dependencies and their registry checksums. The
+[WebAssembly dependency notices](public/wasm-notices.txt) list the packages
+used to build the browser module and reproduce their license and notice files.
+The deployed site serves the same text at `/wasm-notices.txt`.
 
 Production code directly depends on Next.js, React, and React DOM. Build, test,
 lint, documentation, and Cloudflare deployment tools are development

@@ -1,0 +1,20 @@
+[workspace]
+members = ["crates/chorus-core", "crates/chorus-wasm"]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0-rc.1"
+edition = "2021"
+license-file = "LICENSE"
+publish = false
+
+[workspace.dependencies]
+chorus-core = { path = "crates/chorus-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+
+[profile.release]
+strip = true
+
+[profile.release.package.chorus-wasm]
+opt-level = "s"

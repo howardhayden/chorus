@@ -1169,3 +1169,82 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 @media(forced-colors:active){
   .naturalized-summary,.model-limit,.plain-concept-receipt,.plain-concept-receipt li,.plain-concept-receipt li span,.concept-status-key>div{border:1px solid CanvasText}
 }
+
+.runtime-error {
+  position: fixed; z-index: 200; top: max(12px, env(safe-area-inset-top)); left: 50%;
+  transform: translateX(-50%); width: min(92vw, 34rem); padding: 1rem;
+  color: var(--cream); background: var(--ink); border: 1px solid var(--amber);
+}
+.runtime-error button { display: block; padding: .5rem; color: var(--mint); cursor: pointer; }
+#portable-text { display: block; width: 100%; margin: 1rem 0; padding: .5rem; border: 1px solid var(--line-bright); }
+
+/* Keep the clock control and the map reachable on a narrow touch screen.
+   The six seats stay together. Long labels wrap inside their own buttons. */
+.house-workspace.is-intro { grid-template-rows: minmax(0, 1fr); }
+.room-tabs { overflow-y: auto; }
+.rail-actions button { white-space: normal; line-height: 1.3; }
+@media (max-width: 680px) {
+  .room-rail {
+    height: auto; grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: auto auto; gap: 4px;
+  }
+  .room-tabs { grid-area: 1 / 1 / 2 / -1; }
+  .rail-heading { display: grid; grid-area: 2 / 1; min-height: 44px; align-content: center; }
+  .rail-heading span { display: none; }
+  .rail-heading button { min-height: 44px; text-align: center; font: .72rem var(--mono); }
+  .rail-actions {
+    display: grid; grid-area: 2 / 2; grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr); padding: 0;
+  }
+  .rail-actions button { min-height: 44px; padding: 3px; font-size: .7rem; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .site-shell {
+    padding: max(3px, env(safe-area-inset-top)) max(3px, env(safe-area-inset-right))
+             max(3px, env(safe-area-inset-bottom)) max(3px, env(safe-area-inset-left));
+  }
+  .room-rail {
+    height: auto; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(60px, 1fr) auto; overflow-y: auto;
+  }
+  .room-tabs { grid-area: 2 / 1; grid-template-rows: repeat(6, minmax(48px, 1fr)); overflow-y: auto; }
+  .room-tabs button { min-height: 44px; }
+  .rail-heading { grid-area: 1 / 1; min-height: 44px; }
+  .rail-heading span { display: none; }
+  .rail-heading button { text-align: center; min-height: 44px; }
+  .rail-actions { grid-area: 3 / 1; grid-auto-flow: row; }
+}
+.rail-heading button { min-height: 44px; font-size: .75rem; }
+@media (min-width: 861px) {
+  .house-header { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .house-status { justify-self: center; font-size: .7rem; }
+}
+@media (min-width: 861px) and (max-width: 1050px) {
+  .house-status { display: none; }
+  .house-header { grid-template-columns: auto minmax(0, 1fr); }
+  .header-nav { max-width: 100%; overflow-x: auto; }
+}
+@media (min-width: 681px) and (max-width: 1150px) {
+  .house-map .stage-heading { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .house-map .stage-heading h2 { font-size: clamp(2rem, 4.75vw, 3rem); text-wrap: balance; }
+  .stage-summary { display: flex; flex-wrap: wrap; text-align: left; align-items: baseline; gap: 6px; }
+  .stage-summary strong { font-size: 1.4rem; }
+  .room-map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(175px, 1fr)); }
+}
+@media (min-width: 681px) {
+  .house-map .stage-heading h2 { text-wrap: balance; }
+  .room-tabs strong { font-size: .84rem; white-space: normal; }
+  .room-tabs small, .rail-heading span { font-size: .65rem; }
+  .room-tabs i { font-size: .65rem; }
+  .room-tabs { grid-template-rows: repeat(6, minmax(84px, 1fr)); }
+  .room-tabs button { min-height: 76px; }
+  .rail-actions button { min-height: 44px; }
+  .prelude h1 { text-wrap: balance; }
+  .dynamic-grid p { font-size: .75rem; line-height: 1.45; }
+}
+
+@media (pointer: coarse) {
+  button, summary, select, .file-picker { touch-action: manipulation; }
+  .header-nav button, .rail-actions button, .scene-tabs button, .drawer-body button { min-height: 44px; }
+  input, select, textarea { font-size: max(16px, 1rem); }
+}

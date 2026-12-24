@@ -4,3 +4,7 @@ node_modules
 .DS_Store
 __pycache__
 *.pyc
+
+# Local builds and generated web bindings
+/target/
+/build/

@@ -1,7 +1,7 @@
 {
   "schema": "chorus.linguistics-verification.v1",
   "recordId": "linguistics-verification.v1",
-  "captureDate": "2026-09-23",
+  "captureDate": "2026-12-24",
   "authority": {
     "requestId": "SRC-U-20260831-CHORUS-LING",
     "requestSha256": "6f3045c41a3287dcf82d2c8657034dbc968fa26f8afb9d63b438316423be91d3",
@@ -11,8 +11,13 @@
   },
   "sourceBinding": {
     "algorithm": "sha256-path-length-content",
-    "implementationDigest": "fcc3d45ec5ea49a22278e1266d7b87e1e3aa26e48d95e89188ba0f0a1225bf64",
+    "implementationDigest": "e057b32b6c608b883547df37eb9abcd13f475185833575d76576088c2734289c",
     "selectedFiles": [
+      {
+        "path": "app/assets.d.ts",
+        "bytes": 75,
+        "sha256": "2b37a74a267b741f15095a16b312a7dec4b94fae6f9402838054c43dc5d62055"
+      },
       {
         "path": "app/debrief-copy.ts",
         "bytes": 46095,
@@ -20,8 +25,8 @@
       },
       {
         "path": "app/globals.css",
-        "bytes": 97827,
-        "sha256": "332791da1737cc27fdefa89a76dcac8d9cda7060bc7f64f87fb1a3f217f9d3de"
+        "bytes": 101708,
+        "sha256": "9d12c92c5c2b29a21d4105b090ab10846d66a899467a0e4f092880aca22ff5bd"
       },
       {
         "path": "app/layout.tsx",
@@ -35,13 +40,18 @@
       },
       {
         "path": "app/page.tsx",
-        "bytes": 72510,
-        "sha256": "11ec7031fe4ec2e84fcb1018196a328200acdc7f019408d44bc824a816673a91"
+        "bytes": 74160,
+        "sha256": "bd2d2b30f1acb90b97667febd36e2297e13b10f6f3cd3ff8c6ee41d99393ee7e"
       },
       {
         "path": "app/privacy-panel.tsx",
-        "bytes": 12567,
-        "sha256": "6d54b600b68ff5c26c3291c4d0fcf2eef6a325bf9690504e686bff44adbf58f9"
+        "bytes": 13884,
+        "sha256": "d9c4a2c4fe63114906f393b413530562685734e598df4931161553e4827795e6"
+      },
+      {
+        "path": "app/runtime.ts",
+        "bytes": 2452,
+        "sha256": "f277a093eefa0ca74ab46e056cb5ff325608c1bff8820b294976439233d48d04"
       },
       {
         "path": "app/save-model.ts",
@@ -125,25 +135,25 @@
       }
     ],
     "statusRecord": "evidence/runs/updated-working-tree-status.v1.json",
-    "statusBinding": "fcc3d45ec5ea49a22278e1266d7b87e1e3aa26e48d95e89188ba0f0a1225bf64"
+    "statusBinding": "e057b32b6c608b883547df37eb9abcd13f475185833575d76576088c2734289c"
   },
   "runs": [
     {
-      "id": "RUN-LICENSING-20260923",
+      "id": "RUN-LICENSING-20261224",
       "command": "npm run test:licensing",
       "result": "pass",
       "exitCode": 0,
       "note": "The prospective proprietary policy, package pointers, no-reuse flags, and byte-preserved historical PolyForm and Creative Commons texts passed."
     },
     {
-      "id": "RUN-LINT-TYPECHECK-20260923",
+      "id": "RUN-LINT-TYPECHECK-20261224",
       "command": "npm run lint && npx tsc --noEmit",
       "result": "pass",
       "exitCode": 0,
       "note": "ESLint and the TypeScript no-emit check returned zero errors."
     },
     {
-      "id": "RUN-SIMULATION-EVIDENCE-20260923",
+      "id": "RUN-SIMULATION-EVIDENCE-20261224",
       "command": "npm run evidence:simulation",
       "result": "pass",
       "exitCode": 0,
@@ -152,7 +162,7 @@
       "evidenceSha256": "2e0baade3151a9d215b13b96bc95824a715546eabe8403a0fa1e546079195788"
     },
     {
-      "id": "RUN-NIGHT-20260923",
+      "id": "RUN-NIGHT-20261224",
       "command": "npm run test:night",
       "result": "pass",
       "exitCode": 0,
@@ -160,7 +170,7 @@
       "failures": 0
     },
     {
-      "id": "RUN-SIMULATION-FOCUSED-20260923",
+      "id": "RUN-SIMULATION-FOCUSED-20261224",
       "command": "npm run test:simulation",
       "result": "pass",
       "exitCode": 0,
@@ -168,7 +178,7 @@
       "failures": 0
     },
     {
-      "id": "RUN-SAVE-20260923",
+      "id": "RUN-SAVE-20261224",
       "command": "npm run test:save",
       "result": "pass",
       "exitCode": 0,
@@ -176,7 +186,7 @@
       "failures": 0
     },
     {
-      "id": "RUN-COPY-20260923",
+      "id": "RUN-COPY-20261224",
       "command": "npm run test:copy",
       "result": "pass",
       "exitCode": 0,
@@ -184,7 +194,7 @@
       "failures": 0
     },
     {
-      "id": "RUN-LINGUISTICS-CONTRACT-20260923",
+      "id": "RUN-LINGUISTICS-CONTRACT-20261224",
       "command": "node --experimental-strip-types --experimental-specifier-resolution=node --test tests/linguistics-contract.test.mjs",
       "result": "pass",
       "exitCode": 0,
@@ -192,7 +202,7 @@
       "failures": 0
     },
     {
-      "id": "RUN-A11Y-20260923",
+      "id": "RUN-A11Y-20261224",
       "command": "npm run test:a11y",
       "result": "pass",
       "exitCode": 0,
@@ -200,7 +210,7 @@
       "failures": 0
     },
     {
-      "id": "RUN-VIEWPORT-20260923",
+      "id": "RUN-VIEWPORT-20261224",
       "command": "npm run test:viewport",
       "result": "pass",
       "exitCode": 0,
@@ -208,14 +218,14 @@
       "failures": 0
     },
     {
-      "id": "RUN-DOCS-CHECK-20260923",
+      "id": "RUN-DOCS-CHECK-20261224",
       "command": "npm run docs:check:working-tree",
       "result": "pass",
       "exitCode": 0,
       "artifacts": 16
     },
     {
-      "id": "RUN-BUILD-RENDERED-20260923",
+      "id": "RUN-BUILD-RENDERED-20261224",
       "command": "npm run build && node --test tests/rendered-html.test.mjs",
       "result": "pass",
       "exitCode": 0,
@@ -223,7 +233,7 @@
       "failures": 0
     },
     {
-      "id": "RUN-WORKING-TREE-20260923",
+      "id": "RUN-WORKING-TREE-20261224",
       "command": "npm run verify:working-tree",
       "result": "pass",
       "exitCode": 0,
@@ -291,27 +301,27 @@
     {
       "id": "GAP-MANUAL-AT-VIEWPORT",
       "status": "open",
-      "evidence": "VoiceOver and NVDA sessions plus manual 320px, short-landscape, 200% zoom, forced-colors, and reduced-motion inspection were not performed."
+      "evidence": "Manual viewport and assistive technology certification remains open."
     },
     {
       "id": "GAP-BROWSER-COMPLETION",
       "status": "open",
-      "evidence": "The managed cloud browser blocked navigation to the current local preview, so no current-source complete-night browser run is retained."
+      "evidence": "Full browser completion certification is outside this automated run."
     },
     {
       "id": "GAP-DEPENDENCY-CURRENT-LOCK",
       "status": "open",
-      "evidence": "A current-lock dependency advisory run was not repeated; the prior audit remains historical."
+      "evidence": "Current dependency advisory review remains outside this gate."
     },
     {
       "id": "GAP-DISTRIBUTION-CLEAN-ROOM",
       "status": "open",
-      "evidence": "A second neutral clean-room install and distribution run was not performed for this binding."
+      "evidence": "This run reused installed packages and cannot attest a neutral distribution."
     },
     {
       "id": "GAP-CURRENT-PRODUCTION-ROUTE",
       "status": "open",
-      "evidence": "The current-source production route check was not run; retained route evidence belongs to an earlier source."
+      "evidence": "Production route checks are outside this local run."
     }
   ],
   "decision": {
@@ -320,6 +330,6 @@
     "linguisticHighSeverityOpen": 0,
     "releaseHold": true,
     "releaseState": "held",
-    "reason": "Automated implementation, licensing, publication, and adversarial copy gates pass; browser, assistive-technology, current-route, dependency, and distribution evidence remain open for promotion."
+    "reason": "The automated web gate passed. Promotion requires separate evidence for the open gaps."
   }
 }

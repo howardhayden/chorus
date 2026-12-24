@@ -1,12 +1,17 @@
 # CHORUS
 
-> **Current source status:** generator version 15 and the 1 September
-> after-summary/House Map correction pass the current automated working-tree
-> gates. Deterministic evidence and the four generated notebook publications
-> are current for this implementation binding. Promotion remains held for
-> live-browser, assistive-technology, manual viewport, production-route,
-> dependency, and neutral-distribution evidence. The retained `1.0.0-rc.1`
-> runs remain historical for their own bindings.
+[Play CHORUS in your browser](https://chorus.observer/) · [Project page](https://hah.dev/projects/chorus/)
+
+The opening screen renders on the server. The browser runs the interactive
+simulation locally using Rust compiled to WebAssembly. The React interface
+generates the six rooms and sends a compact list of actions and the generated
+scenario to the module. Save checks use the TypeScript reference implementation.
+
+> The browser demo uses generator 15 and portable save format 2. The
+> [web verification record](public/evidence/updated-working-tree-status.html)
+> identifies the files covered by the existing checks. Rust and WebAssembly
+> have a separate parity suite. The `1.0.0-rc.1` release evidence remains
+> historical and the formal release review is still open.
 
 
 CHORUS is a fictional, low-stakes, PG-bounded social-trust simulation about how ambiguous
@@ -54,11 +59,13 @@ remote content service, telemetry, or network write is required to play.
 These commands are for the Owner and expressly authorized collaborators. They
 document the development workflow; they are not a separate permission to build,
 run, modify, or redistribute the source. Authorized development requires Node.js
-22.13 or newer and npm. Full verification and notebook rebuilding additionally
+22.13 or newer, npm and a current stable Rust toolchain with rustup. Full verification and notebook rebuilding additionally
 require Python 3.10 or newer; the notebook builder uses only the standard library.
 
 ```sh
 npm ci
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
 npm run dev
 ```
 
@@ -67,6 +74,23 @@ memory-only session. Browser save slots and portable text are used only after a
 player deliberately selects them.
 
 ## Verify
+
+Run `npm run verify:deploy` to build from the locked sources and compare the
+browser module with the TypeScript reference. The Wasm tests cover completed
+nights, intermediate states, save reconstruction and rejected actions.
+The Cloudflare workflow checks the deployed module against the tested bytes.
+
+To check the built Worker locally, start
+`npx wrangler dev --local --config dist/server/wrangler.json --port 8874`
+after the build. In another terminal run the optional browser tests.
+
+```sh
+npm install --prefix build/checks --no-save --ignore-scripts playwright@1.66.0
+node build/checks/node_modules/playwright/cli.js install chromium webkit
+node --test web/browser.test.mjs
+```
+
+To run the web checks without the additional parity suite, use the following command.
 
 ```sh
 npm run verify:working-tree
@@ -100,7 +124,11 @@ is not converted into a pass.
 | Path | Responsibility |
 |---|---|
 | `app/scenario-generator.ts` | Seeded scenario grammar, fact-only truth and separate propagation ledgers, beat-local disclosures, typed delivery and link semantics, actor repertoires, choice grammars, and generation gates. |
-| `app/night-engine.ts` | Pure concurrent-night state, scheduling, choice access, event reduction, typed carriage receipts, propagation, fatigue, support, and replay validation. |
+| `crates/chorus-core/` | Deterministic night simulation, scheduled arrivals, cross-room effects, fatigue and support. |
+| `crates/chorus-wasm/` | WebAssembly entry point for replaying a generated pack and its ordered actions. |
+| `app/runtime.ts` | Loads the browser module and converts a committed night into an action trace. |
+| `web/` | Builds the WebAssembly bindings and tests reference parity and browser play. |
+| `app/night-engine.ts` | TypeScript reference reducer, opening state, display helpers and replay validation. |
 | `app/debrief-copy.ts` | Pure causal naturalized-summary and plain concept-receipt derivation with typed source and evidence provenance. |
 | `app/save-model.ts` | Memory-first save policy, portable envelope, bounded import, migration, integrity check, and selected browser slots. |
 | `app/page.tsx` | Single-viewport interaction, room switching, progressive disclosure, relationship exploration, and pure completed-night summary/concept derivation. |

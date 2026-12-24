@@ -17,12 +17,9 @@ import {
   type ProtagonistKind,
 } from "./scenario-generator";
 import {
-  advanceNightTo,
-  applyNightChoice,
   choiceAccess,
   completedRoomCount,
   createNightState,
-  enterNightRoom,
   formatNightClock,
   isNightComplete,
   isChoiceVisible,
@@ -38,6 +35,7 @@ import {
   type RoomRuntime,
 } from "./night-engine";
 import { buildConceptReceipt, buildNaturalizedSummary, DEBRIEF_MODEL_LIMIT } from "./debrief-copy";
+import { loadSimulation, OPENING_SEED, reduceNight, type Action } from "./runtime";
 import { PrivacyPanel } from "./privacy-panel";
 
 type Scenario = GeneratedScenario;
@@ -87,7 +85,6 @@ const OUTWARD_RELATIONSHIPS: Record<ProtagonistKind, RelationshipProfile[]> = {
   ],
 };
 
-const OPENING_SEED = 0x43484f52;
 const CONCEPT_STATUS_COPY = {
   played: {
     label: "Played",
@@ -122,6 +119,40 @@ export default function Home() {
   const [seed, setSeed] = useState(OPENING_SEED);
   const pack = useMemo(() => generateScenarioPack(seed), [seed]);
   const [state, setState] = useState<NightState>(() => createNightState(pack));
+  const inFlight = useRef(false);
+  const [pending, setPending] = useState(false);
+  const [failure, setFailure] = useState(false);
+
+  // Render the same opening scene on the server and client. Warm the Wasm
+  // module after hydration. An early action awaits the same initialization.
+  useEffect(() => {
+    let active = true;
+    loadSimulation().catch(() => {
+      if (active) setFailure(true);
+    });
+    return () => { active = false; };
+  }, []);
+
+  // Serialize requests across navigation, regeneration and double taps. Keep
+  // the last committed night visible if a Wasm call fails.
+  async function update(nextPack: GeneratedScenarioPack, current?: NightState, action?: Action) {
+    if (inFlight.current) return null;
+    inFlight.current = true;
+    setPending(true);
+    setFailure(false);
+    try {
+      const next = await reduceNight(nextPack, current, action);
+      setSeed(next.seed);
+      setState(next);
+      return next;
+    } catch {
+      setFailure(true);
+      return null;
+    } finally {
+      inFlight.current = false;
+      setPending(false);
+    }
+  }
   const [introOpen, setIntroOpen] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [relationsOpen, setRelationsOpen] = useState(false);
@@ -204,10 +235,10 @@ export default function Home() {
     focusStage(room.entered ? (room.completed ? "closed-title" : "scene-title") : "invitation-title");
   }
 
-  function beginIncident() {
+  async function beginIncident() {
     if (!activeScenario || !activeRoom) return;
     const incoming = roomIncomingEvents(state, activeScenario.id).length;
-    setState((current) => enterNightRoom(current, activeScenario.id));
+    if (!await update(pack, state, { type: "enter", room: activeScenario.id })) return;
     setBlockedAttempt(null);
     setAnnouncement(activeScenario.title + " entered at " + houseClock + ". " + incoming + " earlier house effects are now attributable where both rooms have been entered.");
     if (isSceneDue(pack, state, activeScenario.id)) {
@@ -236,13 +267,12 @@ export default function Home() {
     focusStage("relations-title");
   }
 
-  function regenerate() {
+  async function regenerate() {
     const values = new Uint32Array(1);
     crypto.getRandomValues(values);
     const nextSeed = values[0] || ((seed * 1664525 + 1013904223) >>> 0);
     const nextPack = generateScenarioPack(nextSeed);
-    setSeed(nextSeed);
-    setState(createNightState(nextPack));
+    if (!await update(nextPack)) return;
     setSelectedId(null);
     setDebriefOpen(false);
     setRelationsOpen(false);
@@ -251,8 +281,8 @@ export default function Home() {
     focusStage("house-title");
   }
 
-  function replay() {
-    setState(createNightState(pack));
+  async function replay() {
+    if (!await update(pack)) return;
     setSelectedId(null);
     setDebriefOpen(false);
     setRelationsOpen(false);
@@ -261,9 +291,8 @@ export default function Home() {
     focusStage("house-title");
   }
 
-  function restoreNight(restored: NightState) {
-    setSeed(restored.seed);
-    setState(restored);
+  async function restoreNight(restored: NightState) {
+    if (!await update(generateScenarioPack(restored.seed), restored)) return false;
     setIntroOpen(false);
     setSelectedId(null);
     setDebriefOpen(false);
@@ -271,19 +300,20 @@ export default function Home() {
     setBlockedAttempt(null);
     setDrawer(null);
     window.setTimeout(() => focusStage("house-title"), 0);
+    return true;
   }
 
-  function advanceClock() {
+  async function advanceClock() {
     const arrival = nextHouseArrival(pack, state);
     if (arrival === undefined) return;
-    const next = advanceNightTo(pack, state, arrival);
-    setState(next);
+    const next = await update(pack, state, { type: "advance", minute: arrival });
+    if (!next) return;
     setSelectedId(null);
     setAnnouncement("The shared clock advanced to " + formatNightClock(pack.night.startTime, next.elapsedMinutes) + ". New activity is now visible on the switchboard.");
     focusStage("house-title");
   }
 
-  function attemptChoice(choice: Choice) {
+  async function attemptChoice(choice: Choice) {
     if (!activeScenario || !activeRoom || activeRoom.completed || transitioning) return;
     const access = choiceAccess(choice, activeRoom);
     if (access.locked) {
@@ -301,13 +331,12 @@ export default function Home() {
     choiceLock.current = true;
     setTransitioning(true);
     setBlockedAttempt(null);
-    const next = applyNightChoice(pack, state, activeScenario.id, scene.id, choice.id);
-    if (next === state) {
+    const next = await update(pack, state, { type: "choose", room: activeScenario.id, scene: scene.id, choice: choice.id });
+    if (!next || next === state) {
       choiceLock.current = false;
       setTransitioning(false);
       return;
     }
-    setState(next);
     const completed = next.rooms[activeScenario.id].completed;
     setAnnouncement(choice.label + " recorded. One local and five cross-room receipts were created.");
     if (completed) {
@@ -325,9 +354,18 @@ export default function Home() {
   }
 
   return (
-    <main className={"site-shell " + (filmOn ? "film-is-on " : "") + (motionOn ? "motion-is-on" : "motion-is-off")}>
+    <main aria-busy={pending} onClickCapture={(event) => {
+      if (inFlight.current) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }} className={"site-shell " + (filmOn ? "film-is-on " : "") + (motionOn ? "motion-is-on" : "motion-is-off")}>
       <div className="room-glow" aria-hidden="true" />
       <FilmLayer />
+      {failure && <div role="alert" className="runtime-error">
+        The browser simulation couldn’t load or finish your action. Your night is unchanged. Try again.
+        <button type="button" onClick={() => setFailure(false)}>Dismiss</button>
+      </div>}
       <p className="sr-only" aria-live="polite">{announcement}</p>
       <div className="site-content" inert={drawer ? true : undefined} aria-hidden={drawer ? true : undefined}>
       <HouseHeader
@@ -759,7 +797,7 @@ function behaviorPressureCue(phase: BehaviorPhase): string {
   return cues[phase];
 }
 
-function HouseDrawer({ kind, pack, state, scenario, room, analysisAvailable, onRestore, onAnnounce, onClose }: { kind: Exclude<Drawer, null>; pack: GeneratedScenarioPack; state: NightState; scenario: Scenario | null; room: RoomRuntime | null; analysisAvailable: boolean; onRestore: (state: NightState) => void; onAnnounce: (message: string) => void; onClose: () => void }) {
+function HouseDrawer({ kind, pack, state, scenario, room, analysisAvailable, onRestore, onAnnounce, onClose }: { kind: Exclude<Drawer, null>; pack: GeneratedScenarioPack; state: NightState; scenario: Scenario | null; room: RoomRuntime | null; analysisAvailable: boolean; onRestore: (state: NightState) => Promise<boolean>; onAnnounce: (message: string) => void; onClose: () => void }) {
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);

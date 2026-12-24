@@ -1,19 +1,24 @@
 {
   "format": "CHORUS_UPDATED_WORKING_TREE_STATUS",
   "schema_version": 1,
-  "captured_at": "2026-09-23T09:46:32Z",
+  "captured_at": "2026-12-24T02:13:59Z",
   "base_repository": "howardhayden/chorus",
-  "base_commit": "0e3d278a5849f79061f84913b61a8db1ac103bb2",
+  "base_commit": "84b9d5cd1a03916ba8bfe5e40522c5d0f7befe40",
   "application_version": "1.0.0-rc.1",
   "generator_version": 15,
   "portable_save_schema": 2,
   "working_tree_state": "held-for-evidence-renewal",
-  "state_label": "Current CHORUS working tree verified automatically; held for current browser, assistive-technology, dependency, and distribution renewal",
+  "state_label": "Automated web checks passed. Release promotion remains on hold",
   "implementation_binding": {
     "algorithm": "sha256-path-length-content",
-    "digest": "fcc3d45ec5ea49a22278e1266d7b87e1e3aa26e48d95e89188ba0f0a1225bf64",
-    "file_count": 22,
+    "digest": "e057b32b6c608b883547df37eb9abcd13f475185833575d76576088c2734289c",
+    "file_count": 24,
     "files": [
+      {
+        "path": "app/assets.d.ts",
+        "bytes": 75,
+        "sha256": "2b37a74a267b741f15095a16b312a7dec4b94fae6f9402838054c43dc5d62055"
+      },
       {
         "path": "app/debrief-copy.ts",
         "bytes": 46095,
@@ -21,8 +26,8 @@
       },
       {
         "path": "app/globals.css",
-        "bytes": 97827,
-        "sha256": "332791da1737cc27fdefa89a76dcac8d9cda7060bc7f64f87fb1a3f217f9d3de"
+        "bytes": 101708,
+        "sha256": "9d12c92c5c2b29a21d4105b090ab10846d66a899467a0e4f092880aca22ff5bd"
       },
       {
         "path": "app/layout.tsx",
@@ -36,13 +41,18 @@
       },
       {
         "path": "app/page.tsx",
-        "bytes": 72510,
-        "sha256": "11ec7031fe4ec2e84fcb1018196a328200acdc7f019408d44bc824a816673a91"
+        "bytes": 74160,
+        "sha256": "bd2d2b30f1acb90b97667febd36e2297e13b10f6f3cd3ff8c6ee41d99393ee7e"
       },
       {
         "path": "app/privacy-panel.tsx",
-        "bytes": 12567,
-        "sha256": "6d54b600b68ff5c26c3291c4d0fcf2eef6a325bf9690504e686bff44adbf58f9"
+        "bytes": 13884,
+        "sha256": "d9c4a2c4fe63114906f393b413530562685734e598df4931161553e4827795e6"
+      },
+      {
+        "path": "app/runtime.ts",
+        "bytes": 2452,
+        "sha256": "f277a093eefa0ca74ab46e056cb5ff325608c1bff8820b294976439233d48d04"
       },
       {
         "path": "app/save-model.ts",
@@ -127,21 +137,9 @@
     ]
   },
   "included_update": [
-    "Desktop Relations navigation restored as one centered persistent header control",
-    "Seven mobile house tools retained in one horizontally scrollable row with 44px targets",
-    "Prospective proprietary policy integrated with historical and third-party rights preserved",
-    "Atomized Catalysis voice across generated scenes while keeping utility and concept copy plain",
-    "First-read debrief correction with one governing route, direct status labels, plain concept subtitles, and a pinned Lattice advisory red-team",
-    "Continuous completed-night summary followed by a separate encountered, experienced, and played concept receipt",
-    "Typed content, format, ambient, selected-carriage, background, and avoided-effect language",
-    "Fact-only truth ledger, beat-local disclosure, minimal replay-trace saves, and conclusion-gated publications",
-    "CHORUS Model Specification executed notebook and styled HTML",
-    "CHORUS Research Design Atlas executed notebook and styled HTML",
-    "House Guide and Field Notes in-app scholarly reading alert",
-    "Standalone notebook routes and four-record notebook index",
-    "Seventeen deterministic, semantically typed SVG diagrams with build-time crossing, routing, and node-incursion validation",
-    "SVG, ICO, 16/32 PNG, Apple touch, and 192/512 web-manifest icon coverage",
-    "Current working-tree verification command separated from release promotion"
+    "The web demo now runs the simulation in the browser through Rust and WebAssembly.",
+    "The original generator and portable replay schema remain at versions 15 and 2.",
+    "The working-tree check builds the browser application. Deployment additionally verifies WebAssembly parity."
   ],
   "verification": {
     "status": "pass",
@@ -223,19 +221,9 @@
   "dependency_advisory_check": {
     "status": "not-run-current-lock",
     "package_lock_sha256": "594b536b8f0cc8fab602946b3ff4ea77fb86906803f0c58c1940242ec7d64e1a",
-    "total_dependencies": 649,
-    "vulnerabilities": {
-      "info": 0,
-      "low": 0,
-      "moderate": 0,
-      "high": 0,
-      "critical": 0,
-      "total": 0
-    },
-    "environment": {
-      "node": "v22.16.0",
-      "npm": "10.9.2"
-    },
+    "total_dependencies": null,
+    "vulnerabilities": null,
+    "environment": null,
     "result_path": "evidence/runs/dependency-audit.updated-working-tree.v1.json",
     "scope_note": "The retained audit is historical and is not bound to the current lockfile bytes; a current-lock advisory check remains a promotion requirement."
   },
@@ -244,14 +232,13 @@
     "Those results remain published as historical evidence and are not relabeled as current-source execution."
   ],
   "current_observation_limits": [
-    "Live browser navigation could not be repeated in the packaging runtime because its managed Chromium policy blocked navigation, including loopback and intercepted test origins.",
-    "Current licensing checks, production compilation, rendered HTML metadata, icon assets, semantic contracts, viewport contracts, state tests, deterministic simulation evidence, and notebook publications were observed directly; production-route interaction and a current-lock dependency advisory check were not rerun.",
-    "The current clean source archive was assembled and hashed, but a second independent fresh-cache installation is reserved for promotion evidence rather than inferred from the verified working tree."
+    "The implementation digest covers the files listed in this record. It excludes the Rust sources and WebAssembly build tooling.",
+    "Simulation assertions exercise the TypeScript reference reducer. They do not establish WebAssembly equivalence.",
+    "This run used an isolated copy of an installed working tree. It provides no browser, assistive technology, production route, dependency advisory or neutral distribution certification."
   ],
   "promotion_requirements": [
-    "Repeat complete-night live-browser interaction against this exact implementation digest.",
-    "Repeat the dependency advisory check against the current package-lock.json bytes.",
-    "Repeat neutral clean-room installation and distribution proof against this exact output tree.",
-    "Bind all promoted-release gates to one source digest without reusing prior-source execution as current proof."
+    "Verify browser play through completion, keyboard access, screen readers and manual layout on the target devices.",
+    "Repeat dependency advisory checks for current lockfiles and verify the deployed routes.",
+    "Verify fresh installation and distribution for the published web demo and bind the results to the final release sources."
   ]
 }

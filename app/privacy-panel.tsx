@@ -22,11 +22,12 @@ import {
 
 type PrivacyPanelProps = {
   state: NightState;
-  onRestore: (state: NightState) => void;
+  onRestore: (state: NightState) => Promise<boolean>;
   onAnnounce: (message: string) => void;
 };
 
 export function PrivacyPanel({ state, onRestore, onAnnounce }: PrivacyPanelProps) {
+  const [portable, setPortable] = useState("");
   const [slots, setSlots] = useState<LocalSlotInspection[] | null>(null);
   const [consents, setConsents] = useState<Partial<Record<SaveSlot, LocalSlotConsent>>>({});
   const [pendingImport, setPendingImport] = useState<ParsedPortableSave | null>(null);
@@ -88,10 +89,10 @@ export function PrivacyPanel({ state, onRestore, onAnnounce }: PrivacyPanelProps
     }
   }
 
-  function restoreSlot(slot: SaveSlot) {
+  async function restoreSlot(slot: SaveSlot) {
     try {
       const parsed = loadLocalSlot(storage(), slot);
-      onRestore(parsed.state);
+      if (!await onRestore(parsed.state)) return;
       onAnnounce(`Local slot ${slot} loaded. Turn ${parsed.preview.turn} restored.`);
     } catch (error) {
       report(error);
@@ -120,9 +121,16 @@ export function PrivacyPanel({ state, onRestore, onAnnounce }: PrivacyPanelProps
     }
   }
 
-  function exportText() {
+  function exportText(download = false) {
     try {
       const text = createPortableSave(state);
+      setPendingImport(null);
+      if (!download) {
+        setPortable(text);
+        setStatus("Select and copy your save text to keep it or move it to another browser.");
+        focusAfterUpdate("portable-text");
+        return;
+      }
       const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -139,10 +147,22 @@ export function PrivacyPanel({ state, onRestore, onAnnounce }: PrivacyPanelProps
     }
   }
 
+  function checkText() {
+    setPendingImport(null);
+    try {
+      setPendingImport(parsePortableSave(portable));
+      setPendingImportName("Pasted save");
+      setStatus("Replay checked. Review the night before loading it.");
+    } catch (error) {
+      report(error);
+    }
+  }
+
   async function inspectImport(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     setPendingImport(null);
     setPendingImportName("");
+    setPortable("");
     if (!file) return;
     if (file.size > MAX_PORTABLE_SAVE_BYTES) {
       report(new SaveModelError("SAVE_TOO_LARGE", "That save is larger than CHORUS accepts."));
@@ -160,10 +180,10 @@ export function PrivacyPanel({ state, onRestore, onAnnounce }: PrivacyPanelProps
     }
   }
 
-  function restoreImport() {
+  async function restoreImport() {
     if (!pendingImport) return;
     const turn = pendingImport.preview.turn;
-    onRestore(pendingImport.state);
+    if (!await onRestore(pendingImport.state)) return;
     setPendingImport(null);
     setPendingImportName("");
     if (fileRef.current) fileRef.current.value = "";
@@ -177,7 +197,8 @@ export function PrivacyPanel({ state, onRestore, onAnnounce }: PrivacyPanelProps
   }
 
   function cancelImport() {
-    focusAfterUpdate("portable-save-file");
+    if (portable) focusAfterUpdate("portable-text");
+    else focusAfterUpdate("portable-save-file");
     setPendingImport(null);
     setPendingImportName("");
     setStatus("Selected file cleared. The current night was not changed.");
@@ -217,7 +238,21 @@ export function PrivacyPanel({ state, onRestore, onAnnounce }: PrivacyPanelProps
     <details className="privacy-disclosure">
       <summary><span>Portable text</span><small>Optional · a file you control</small></summary>
       <div className="privacy-disclosure-body portable-save-grid">
-        <section><h3>Create</h3><p>Ask your browser to create a compact text trace containing the seed, modeled time, entered room numbers, and choice coordinates. CHORUS reconstructs and checks the current night before creating it; generated prose and derived analysis are not copied into the trace. Your browser decides whether and where the file is saved.</p><button type="button" onClick={exportText}>Download save text</button></section>
+        <section>
+          <h3>Move a night between devices</h3>
+          <p>Create a compact replay here and copy it, or paste a saved night and review it before loading.</p>
+          <button type="button" onClick={() => exportText()}>Create save text</button>
+          <button type="button" onClick={() => exportText(true)}>Download save text</button>
+          <textarea id="portable-text" aria-label="Portable save text" rows={5} maxLength={MAX_PORTABLE_SAVE_BYTES}
+            value={portable} spellCheck={false} autoCapitalize="none" autoCorrect="off"
+            onChange={(event) => { setPendingImport(null); setPortable(event.target.value); }} />
+          <button type="button" disabled={!portable} onClick={() => {
+            const field = document.getElementById("portable-text") as HTMLTextAreaElement;
+            field.focus();
+            field.select();
+          }}>Select all</button>
+          <button type="button" disabled={!portable} onClick={checkText}>Check pasted save</button>
+        </section>
         <section><h3>Open</h3><p>CHORUS checks the file&apos;s format and integrity digest, then asks the stated generator to replay its numeric trace. These checks can find corruption, impossible choices, or inconsistent timing. They do not prove who made the file or whether its account is true. Nothing changes until you confirm the preview.</p><label className="file-picker">Choose save text<input id="portable-save-file" ref={fileRef} type="file" accept=".txt,text/plain,application/json" onChange={inspectImport} /></label></section>
         {pendingImport && <aside className="import-preview" aria-labelledby="import-preview-title"><span className="panel-label">CHECKED · NOT LOADED</span><h3 id="import-preview-title">{pendingImportName}</h3><SavePreviewLine preview={pendingImport.preview} /><div><button type="button" onClick={restoreImport}>Load this night</button><button type="button" onClick={cancelImport}>Cancel</button></div></aside>}
       </div>
